@@ -24,7 +24,7 @@ export const person = {
   // Split so the address never appears as one string in the HTML (light scraper protection).
   email: { user: 'fr.proffesional', domain: 'gmail.com' },
   links: [
-    { label: 'GitHub', href: 'https://github.com/fahmirbbn' },
+    { label: 'GitHub', href: 'https://github.com/fahmirbbni' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/fahmi-robbani' },
   ],
 };
