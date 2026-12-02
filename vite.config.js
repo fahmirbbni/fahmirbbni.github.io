@@ -2,7 +2,6 @@ import { defineConfig } from 'vite';
 import renderPlugin from './build/render-plugin.js';
 
 export default defineConfig({
-  base: '/new-portofolio/',
   plugins: [renderPlugin()],
   build: {
     target: 'es2022',

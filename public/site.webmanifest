@@ -1,9 +1,9 @@
 {
   "name": "Fahmi Robbani — Portfolio",
   "short_name": "Fahmi Robbani",
-  "start_url": "/new-portofolio/",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#07080b",
   "theme_color": "#07080b",
-  "icons": [{ "src": "/new-portofolio/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

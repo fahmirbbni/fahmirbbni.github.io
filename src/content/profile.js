@@ -6,7 +6,7 @@
 
 export const site = {
   // Change this once you own the domain. Used for canonical URL, OG tags, sitemap.
-  url: 'https://fahmirbbni.github.io/new-portofolio',
+  url: 'https://fahmirbbni.github.io',
   title: 'Fahmi Robbani — Product Engineer',
   description:
     'Product-minded full-stack engineer with 5 years of experience shipping web and mobile products with TypeScript, React/Next.js and Flutter, and building AI tooling.',
