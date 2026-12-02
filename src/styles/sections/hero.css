@@ -1,0 +1,122 @@
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--header-h) + 2rem) 6rem;
+}
+
+.hero__inner {
+  display: grid;
+  gap: 1.5rem;
+  /* Scroll-linked exit: --exit (0..1) is set by src/sections/hero.js */
+  opacity: calc(1 - var(--exit, 0) * 1.2);
+  transform: translate3d(0, calc(var(--exit, 0) * -12vh), 0) scale(calc(1 - var(--exit, 0) * 0.06));
+  transform-origin: left center;
+}
+
+.kicker {
+  color: var(--fg-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  margin-left: -0.05em;
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__line--outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+  padding-left: 0.6em;
+}
+
+.hero__role {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ticker {
+  position: relative;
+  display: inline-grid;
+  color: var(--accent);
+  transition: color 0.6s;
+}
+
+.ticker__item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.6em) rotateX(-60deg);
+  transform-origin: 50% 100%;
+  transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.ticker__item.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.ticker__item.is-leaving {
+  opacity: 0;
+  transform: translateY(-0.6em) rotateX(60deg);
+}
+
+.hero__lead {
+  max-width: 34rem;
+  color: var(--fg-soft);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.scroll-cue {
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.scroll-cue__line {
+  position: relative;
+  width: 3rem;
+  height: 1px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.scroll-cue__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  animation: cue 2s var(--ease-in-out) infinite;
+}
+
+@keyframes cue {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}

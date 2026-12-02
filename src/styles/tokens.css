@@ -1,0 +1,67 @@
+@font-face {
+  font-family: 'Bricolage';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+/* Registered so the accent can transition smoothly between sections. */
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #6ef2c8;
+}
+
+:root {
+  color-scheme: dark;
+  transition: --accent 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Surface */
+  --bg: #07080b;
+  --bg-raised: #0e1016;
+  --bg-glass: rgb(14 16 22 / 0.55);
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.18);
+
+  /* Text */
+  --fg: #eef0f3;
+  --fg-soft: #b9bec8;
+  --muted: #7d8491;
+
+  /* Accent — rewritten on scroll by src/effects/accent.js to follow the section */
+  --accent: #6ef2c8;
+  --accent-contrast: #07080b;
+
+  /* Type */
+  --font-display: 'Bricolage', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+  --step-3: clamp(2.2rem, 1.6rem + 3vw, 4.25rem);
+  --step-4: clamp(3.4rem, 1.8rem + 8vw, 10rem);
+
+  /* Space & shape */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --section-pad: clamp(5rem, 3rem + 10vh, 10rem);
+  --radius: 18px;
+  --radius-sm: 10px;
+  --header-h: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.9s;
+}

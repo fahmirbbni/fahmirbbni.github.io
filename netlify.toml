@@ -1,0 +1,8 @@
+# Netlify: build settings only. Security headers come from dist/_headers,
+# which the build generates from build/security.js.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

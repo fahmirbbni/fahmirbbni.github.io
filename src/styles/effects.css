@@ -1,0 +1,118 @@
+/*
+ * Generic, reusable effect states. JS only toggles classes / custom properties;
+ * all the motion lives here so it is easy to tune and to disable.
+ */
+
+/* Fade-up reveal */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity var(--dur) var(--ease-out) calc(var(--i, 0) * 90ms),
+    transform var(--dur) var(--ease-out) calc(var(--i, 0) * 90ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Split characters flipping up in 3D */
+.split-line {
+  display: block;
+  perspective: 900px;
+}
+
+.char {
+  display: inline-block;
+  transform-origin: 50% 100% -0.4em;
+  will-change: transform;
+}
+
+.js [data-split] .char {
+  opacity: 0;
+  transform: rotateX(-95deg) translateY(0.2em);
+  transition:
+    transform 1.2s var(--ease-out) calc(var(--ci) * 45ms + 150ms),
+    opacity 0.8s var(--ease-out) calc(var(--ci) * 45ms + 150ms);
+}
+
+.js [data-split].is-in .char {
+  opacity: 1;
+  transform: none;
+}
+
+/* Words that rise from a mask */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+}
+
+.word {
+  display: inline-block;
+}
+
+.js [data-split-words] .word {
+  transform: translateY(110%) rotate(4deg);
+  transition: transform 1s var(--ease-out) calc(var(--wi) * 60ms);
+}
+
+.js [data-split-words].is-in .word {
+  transform: none;
+}
+
+/* Scroll-scrubbed word highlight: --p (0..1) set per word by JS */
+[data-scrub-words] .scrub {
+  opacity: calc(0.14 + var(--p, 1) * 0.86);
+  transition: opacity 0.2s linear;
+}
+
+/* 3D tilt surfaces: --rx / --ry / --mx / --my set by src/effects/tilt.js */
+[data-tilt] {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out);
+}
+
+[data-tilt].is-tilting {
+  transition: transform 0.1s linear;
+}
+
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.08), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+[data-tilt].is-tilting::after {
+  opacity: 1;
+}
+
+/* Magnetic elements: --tx / --ty set by src/effects/magnetic.js */
+[data-magnetic] {
+  translate: var(--tx, 0) var(--ty, 0);
+  transition: translate 0.5s var(--ease-out), border-color 0.3s, color 0.4s var(--ease-out);
+}
+
+[data-magnetic] > span {
+  translate: calc(var(--tx, 0px) * 0.4) calc(var(--ty, 0px) * 0.4);
+  transition: translate 0.5s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

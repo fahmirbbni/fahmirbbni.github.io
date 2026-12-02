@@ -1,0 +1,153 @@
+.skills__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.skills__hint {
+  margin-top: 1rem;
+  color: var(--fg-soft);
+}
+
+/* Draggable tag sphere, positioned in 3D by src/effects/tag-sphere.js */
+.sphere {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.sphere.is-dragging {
+  cursor: grabbing;
+}
+
+.sphere__stage {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+}
+
+.sphere__tag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgb(7 8 11 / 0.85);
+  font-size: clamp(0.72rem, 0.65rem + 0.3vw, 0.9rem);
+  white-space: nowrap;
+  color: var(--fg-soft);
+  will-change: transform, opacity;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+.sphere__tag.is-lit {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.no-js .sphere { display: none; }
+
+.groups {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.group {
+  border-top: 1px solid var(--line);
+}
+
+.group__btn {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  width: 100%;
+  padding-block: 0.8rem 0.35rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: color 0.3s;
+}
+
+.group__num {
+  color: var(--muted);
+}
+
+.group__items {
+  padding-bottom: 0.8rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+  transition: color 0.3s;
+}
+
+.group.is-active .group__btn,
+.group__btn:hover {
+  color: var(--accent);
+}
+
+.group.is-active .group__items {
+  color: var(--fg);
+}
+
+@media (min-width: 1000px) {
+  .skills__grid {
+    grid-template-columns: 1fr 1.2fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 4rem;
+  }
+
+  .skills__head { grid-column: 1; }
+  .groups { grid-column: 1; align-self: start; }
+  .sphere { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* ---------- Velocity marquee ---------- */
+
+.marquee {
+  position: relative;
+  z-index: 1;
+  padding-block: 2.5rem;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  /* --skew is driven by scroll velocity (src/effects/marquee.js) */
+  transform: skewY(calc(var(--skew, 0) * 1deg));
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  transform: translate3d(var(--mx, 0px), 0, 0);
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+}
+
+.marquee__item {
+  padding-inline: 1.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.marquee__item:nth-child(4n + 3) {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg);
+}
+
+.marquee__sep {
+  color: var(--accent);
+  font-size: var(--step-1);
+  transition: color 0.6s;
+}

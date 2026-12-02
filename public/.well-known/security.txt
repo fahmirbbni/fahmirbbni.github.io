@@ -1,0 +1,4 @@
+Contact: mailto:fr.proffesional@gmail.com
+Expires: 2027-09-29T00:00:00.000Z
+Preferred-Languages: en, id
+Canonical: https://fahmirbbn.dev/.well-known/security.txt
